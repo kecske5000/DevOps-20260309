@@ -1,0 +1,29 @@
+name: Docker
+
+on:
+
+  push:
+    branches: [ "main" ]
+
+  pull_request:
+    branches: [ "main" ]
+
+  workflow_dispatch:
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: generate image tag
+      run: |
+        echo "IMAGE_TAG=$(date +%s)" >> $GITHUB_ENV
+
+    - uses: actions/checkout@v4
+    - name: Checkout repository
+      run: | 
+        docker build . --file Dockerfile  --tag ghcr.io/martonkristof/cicd-k8s-13ab:$IMAGE_TAG
+        docker login ghcr.io -u martonkristof -p ${{ secrets.GHCR_TOKEN }}
+        docker push ghcr.io/martonkristof/cicd-k8s-13ab:$IMAGE_TAG
+    
