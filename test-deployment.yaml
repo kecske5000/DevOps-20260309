@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: cicd-test-0309-deployment
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cicd-test-0309
+
+  template:
+    metadata:
+      labels:
+        app: cicd-test-0309
+    spec:
+      containers:
+        - name: cicd-test-0309-container
+          image: ghcr.io/kecske5000/ci-cd_teszt:sha256-492824b8eb3f8a10c91dde5c475ff49eb706e68d2b565ee2b51c90ae5be40165.sig
+          ports:
+            - containerPort: 80
+
+---
